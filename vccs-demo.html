@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VCCS Connect Demo</title>
+<meta name="description" content="Demo hub for the VCCS Connect concept: the presentation and four prototypes in presentation order. Sample data only.">
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#002359;--blue:#00539B;--gold:#FDB515;--sky:#32B8D3;--bg:#F3F6FB;--card:#FFFFFF;--ink:#14203A;--muted:#55627A;--line:#DCE3EE;--r:20px;
+ --font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070D18;--card:#101A2B;--ink:#E8EEF6;--muted:#A2AFC2;--line:#22304A}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{background:radial-gradient(70% 120% at 100% 0%,rgba(253,181,21,.35),transparent 60%),linear-gradient(160deg,var(--blue),var(--navy) 70%);color:#fff;padding:36px 20px 30px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.eyebrow{font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 10px}
+.lede{margin:0;font-size:1.08rem;color:rgba(255,255,255,.82);max-width:56ch}
+.qr{background:#fff;border-radius:16px;padding:10px;width:150px;text-align:center;color:var(--navy);font-size:.72rem;font-weight:700}
+.qr div{width:130px;height:130px}
+.badge{display:inline-block;margin-top:14px;font-size:.75rem;font-weight:700;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+main{padding:28px 0 56px}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border-radius:var(--r);padding:18px 20px;box-shadow:0 1px 1px rgba(0,35,89,.04),0 12px 30px -16px rgba(0,35,89,.28);border-left:6px solid var(--c,var(--blue))}
+.num{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:1.2rem;background:var(--c,var(--blue));color:var(--on,#fff)}
+.step h2{margin:0;font-size:1.2rem;letter-spacing:-.01em}
+.step .who{font-size:.85rem;color:var(--muted);font-weight:600}
+.step p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.step ul{margin:8px 0 0;padding-left:18px;font-size:.9rem;color:var(--muted)}
+.step li{margin:2px 0}
+.acts{display:flex;flex-direction:column;gap:8px;min-width:150px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;background:var(--c,var(--blue));color:var(--on,#fff)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:active{transform:scale(.97)}
+.tips{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
+.tip{background:var(--card);border-radius:var(--r);padding:18px 20px;box-shadow:0 12px 30px -18px rgba(0,35,89,.25)}
+.tip h3{margin:0 0 6px;font-size:1rem}
+.tip p,.tip li{color:var(--muted);font-size:.92rem;margin:0}
+.tip ol{margin:0;padding-left:18px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:0 16px 40px}
+/* phone preview */
+.ov{position:fixed;inset:0;background:rgba(4,10,22,.72);display:none;place-items:center;z-index:50;padding:16px}
+.ov.on{display:grid}
+.phone{position:relative;width:min(400px,92vw);height:min(820px,88vh);background:#0b0f17;border-radius:46px;padding:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+.ovbar{position:fixed;top:14px;right:14px;display:flex;gap:8px;z-index:51}
+.ovbar .btn{background:#fff;color:var(--navy)}
+@media (max-width:720px){
+ header .wrap{grid-template-columns:1fr}.qr{display:none}
+ .step{grid-template-columns:auto minmax(0,1fr)}.acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.acts .btn{flex:1}
+ .pv{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div>
+  <p class="eyebrow">Executive leadership demo</p>
+  <h1>VCCS Connect: one app, every college</h1>
+  <p class="lede">The presentation and four working prototypes, in the order we'll walk through them. Each prototype links to the others, so you can also jump between colleges from inside any app.</p>
+  <span class="badge">Concept prototypes, sample data only. Not official apps.</span>
+ </div>
+ <div class="qr" aria-label="QR code to open this page on a phone"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="100%" height="100%" shape-rendering="crispEdges" class="segno"><path class="qrline" stroke="#002359" d="M2 2.5h7m1 0h1m1 0h1m4 0h2m1 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h3m1 0h1m2 0h1m5 0h1m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m2 0h4m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m5 0h3m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m2 0h2m1 0h3m4 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m4 0h3m1 0h1m2 0h1m1 0h1m-25 1h1m1 0h2m1 0h3m1 0h1m4 0h4m2 0h2m1 0h1m2 0h1m2 0h1m1 0h2m-33 1h1m1 0h1m1 0h1m3 0h1m2 0h4m1 0h6m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h3m1 0h1m1 0h1m1 0h2m2 0h2m2 0h1m1 0h1m1 0h1m1 0h4m1 0h3m2 0h1m-30 1h2m4 0h4m4 0h1m1 0h1m2 0h1m4 0h1m1 0h1m2 0h1m-32 1h4m1 0h1m5 0h1m1 0h3m2 0h2m1 0h1m1 0h2m1 0h3m-29 1h1m2 0h2m2 0h2m1 0h2m1 0h1m5 0h1m9 0h2m-32 1h2m4 0h1m1 0h2m1 0h4m2 0h6m1 0h1m1 0h2m1 0h2m-31 1h4m3 0h2m1 0h1m1 0h1m2 0h1m2 0h1m2 0h3m1 0h3m1 0h2m-27 1h5m1 0h2m1 0h2m3 0h1m1 0h2m3 0h2m1 0h1m1 0h1m-31 1h1m1 0h3m4 0h3m2 0h2m4 0h5m1 0h1m1 0h2m2 0h1m-33 1h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h3m1 0h1m2 0h2m1 0h2m1 0h2m1 0h2m-32 1h1m1 0h3m7 0h2m1 0h4m3 0h1m3 0h1m1 0h1m3 0h1m-32 1h1m2 0h4m3 0h4m1 0h1m2 0h1m1 0h1m5 0h1m1 0h3m-32 1h2m2 0h1m2 0h1m1 0h4m1 0h4m2 0h1m2 0h1m2 0h1m2 0h2m1 0h1m-29 1h1m1 0h3m4 0h1m1 0h1m1 0h1m1 0h6m1 0h7m-32 1h2m4 0h3m5 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m2 0h4m1 0h1m1 0h4m2 0h2m1 0h2m1 0h7m-21 1h1m2 0h1m4 0h1m2 0h1m1 0h1m2 0h1m3 0h2m1 0h1m-32 1h7m1 0h1m1 0h2m1 0h2m2 0h4m2 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m2 0h2m1 0h3m2 0h1m1 0h2m3 0h3m-31 1h1m1 0h3m1 0h1m3 0h2m2 0h7m2 0h6m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h2m1 0h1m2 0h2m3 0h1m4 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h4m4 0h3m1 0h2m1 0h1m-30 1h1m5 0h1m2 0h2m2 0h2m2 0h2m1 0h1m1 0h7m3 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1"/></svg>
+</div>Scan to follow along</div>
+</div></header>
+
+<main><div class="wrap">
+ <div class="steps">
+
+  <section class="step" style="--c:var(--navy)">
+   <div class="num">1</div>
+   <div><div class="who">About 10 minutes</div><h2>The presentation</h2>
+    <p>Why one shared app helps every college, what it costs, who owns it, and the ask.</p></div>
+   <div class="acts"><a class="btn" id="deckLink" href="https://claude.ai/artifact/38Z76Zstste9mtg8xb7AJa" target="_blank" rel="noopener">Open the deck</a></div>
+  </section>
+
+  <section class="step" style="--c:#00539B">
+   <div class="num">2</div>
+   <div><div class="who">Virginia's Community Colleges, system app</div><h2>VCCS Connect</h2>
+    <p>System information only, no personal records. Students find their college and tap into its app.</p>
+    <ul><li>Home: transfer, paying for college, job training, military paths</li><li>Colleges tab: search or filter by region, then open CAMP, TCC, or ESCC</li><li>Ask assistant: "What is G3?" or "What's my balance?" (it sends you to your college)</li></ul></div>
+   <div class="acts"><a class="btn" href="vccs-connect-prototype.html">Open</a><button class="btn alt pv" data-pv="vccs-connect-prototype.html">Phone view</button></div>
+  </section>
+
+  <section class="step" style="--c:#17603A">
+   <div class="num">3</div>
+   <div><div class="who">Paul D. Camp Community College</div><h2>CAMP Connect</h2>
+    <p>The full college app. Switch "Viewing as" to see each person's view.</p>
+    <ul><li>Maria (student): tonight's class, balance, holds, Register &amp; Pay</li><li>Security admin: send a drill, then switch to Maria to see the alert</li><li>Campus Feed, Help and feedback, Ask CAMP</li></ul></div>
+   <div class="acts"><a class="btn" href="camp-connect-prototype.html">Open</a><button class="btn alt pv" data-pv="camp-connect-prototype.html">Phone view</button></div>
+  </section>
+
+  <section class="step" style="--c:#1C4FA8">
+   <div class="num">4</div>
+   <div><div class="who">Tidewater Community College</div><h2>TCC Connect</h2>
+    <p>Same app, TCC's brand, four campuses. Shows that one build serves a large multi-campus college.</p>
+    <ul><li>Register &amp; Pay: filter by campus (Virginia Beach, Norfolk, Chesapeake, Portsmouth)</li><li>Safety: building check-in across campuses</li></ul></div>
+   <div class="acts"><a class="btn" href="tcc-connect-prototype.html">Open</a><button class="btn alt pv" data-pv="tcc-connect-prototype.html">Phone view</button></div>
+  </section>
+
+  <section class="step" style="--c:#002855;--on:#fff">
+   <div class="num" style="box-shadow:inset 0 -5px 0 #41B6E6">5</div>
+   <div><div class="who">Eastern Shore Community College</div><h2>ESCC Connect</h2>
+    <p>Same app, ESCC's navy and light blue, one campus. Shows a small rural college gets the same tools on day one.</p>
+    <ul><li>Community guest view: events and giving without signing in</li><li>Ask ESCC: "Where do I park?"</li></ul></div>
+   <div class="acts"><a class="btn" href="escc-connect-prototype.html">Open</a><button class="btn alt pv" data-pv="escc-connect-prototype.html">Phone view</button></div>
+  </section>
+ </div>
+
+ <div class="tips">
+  <div class="tip"><h3>Getting around during the demo</h3><ol><li>Every prototype has a <b>College</b> menu at the top. Pick a college to jump straight to it, or pick <b>Demo hub</b> to come back here.</li><li>Use your browser's Back button any time.</li></ol></div>
+  <div class="tip"><h3>On the big screen</h3><p><b>Phone view</b> shows a prototype inside a phone frame, so the room sees it the way students will. Press Esc to close it.</p></div>
+  <div class="tip"><h3>For the audience</h3><p>Put this page on screen and have people scan the code. They can open each app on their own phones while you talk.</p></div>
+ </div>
+</div></main>
+<footer>VCCS Connect concept demo. All names, classes, numbers, and contact details are fictional.</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Phone preview">
+ <div class="ovbar"><a class="btn" id="ovOpen" href="#">Open full screen</a><button class="btn" id="ovClose">Close</button></div>
+ <div class="phone"><iframe id="ovFrame" title="Prototype in a phone frame"></iframe></div>
+</div>
+<script>
+const ov=document.getElementById("ov"),fr=document.getElementById("ovFrame"),op=document.getElementById("ovOpen");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pv]");if(b){fr.src=b.dataset.pv;op.href=b.dataset.pv;ov.classList.add("on");}
+ if(e.target.id==="ovClose"||e.target===ov){ov.classList.remove("on");fr.src="about:blank";}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("on")){ov.classList.remove("on");fr.src="about:blank";}});
+</script>
+</body>
+</html>
